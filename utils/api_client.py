@@ -41,3 +41,15 @@ class ParaBankAPI:
 
         # Give the reply back to the test, so the test can check it
         return response
+    
+    def get_accounts(self, customer_id):
+        
+        # Step 1: build the full address, for example:
+        # http://localhost:3000/parabank/services/bank/customers/12212/accounts
+        url = f"{self.base_url}/customers/{customer_id}/accounts"
+        
+        # Step 2: ask ParaBank (same line as in login)
+        response = requests.get(url, headers=self.headers, timeout=TIMEOUT)
+        
+        # Step 3: give the reply back to the test
+        return response

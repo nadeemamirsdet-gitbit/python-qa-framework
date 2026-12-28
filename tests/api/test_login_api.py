@@ -44,3 +44,56 @@ def test_api_login_with_wrong_password():
     # The login must NOT succeed.
     # "!=" means "is not equal to".
     assert response.status_code != 200
+    
+# ---------- Test 3: Get  Customer Accounts ----------
+
+@pytest.mark.smoke
+@pytest.mark.api
+
+def test_api_get_customer_accounts():
+    
+    api = ParaBankAPI()
+    
+    # Step 1: log in
+    response = api.login(VALID_USERNAME, VALID_PASSWORD)
+    assert response.status_code == 200, f"Login failed: {response.text}"            # ✅
+    
+    # Step 2: take ONLY the id out of the customer dictionary
+    customer_id = response.json()["id"]
+    print("Valued customer id is: ", customer_id)
+    
+    # Step 3: ask for this customer's accounts, and SAVE the reply
+    accounts_response = api.get_accounts(customer_id)
+    print(accounts_response.text) 
+    
+    # Step 4: check the ACCOUNTS reply (not the login reply)
+    assert accounts_response.status_code == 200, f"Get accounts failed: {accounts_response.text}"
+    
+    # Step 5: turn the reply into a Python list of accounts
+    accounts = accounts_response.json()
+    assert len(accounts) > 0
+    
+    account_id = accounts[0]["id"]
+    account_type = accounts[0]["type"]
+    account_balance = accounts[0]["balance"]
+        
+    print(f"Account_id: {account_id}")
+    print(f"Customer_id: {customer_id}")
+    print(f"Account_type: {account_type}")
+    print(f"Account_balance: {account_balance}")
+    
+    #STEP - 8
+    # assert account_id == accounts[0]["id"]
+    # if account_id == accounts[0]["id"]:
+    #     print("AccountID in the reply equals to: ", account_id)
+    # else:
+    #     print("Maybe incorrect account_id found")
+            
+    #STEP - 9
+    assert customer_id == accounts[0]["customerId"], f"Expected owner {customer_id}, got {accounts[0]['customerId']}"
+    # if customer_id == accounts[0]["customerId"]:
+    #     print("CustomerId in the reply equals to: ", customer_id)
+    # else:
+    #     print("Maybe incorrect customer_id found")
+ 
+   
