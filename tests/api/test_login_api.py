@@ -95,5 +95,53 @@ def test_api_get_customer_accounts():
     #     print("CustomerId in the reply equals to: ", customer_id)
     # else:
     #     print("Maybe incorrect customer_id found")
+    
+# ---------- Test 4: Get one account's details ----------
+@pytest.mark.regression
+@pytest.mark.api
+def test_api_get_account_details():
+    
+    # Create the helper
+    api = ParaBankAPI()
+        
+    # Step 1: Log in with VALID_USERNAME and VALID_PASSWORD
+    response = api.login(VALID_USERNAME, VALID_PASSWORD)
+    
+    # Step 2: Check the login status code is 200
+    assert response.status_code == 200, f"Login failed: {response.text}"  
  
+    # Step 3: Get the customer ID
+    customer_id = response.json()["id"]
+    print("Valued customer id is: ", customer_id)
    
+    # Step 4: get the customer's accounts
+    accounts_response = api.get_accounts(customer_id)
+    print(accounts_response.text) 
+   
+    # Step 5: check the ACCOUNTS reply (not the login reply)
+    assert accounts_response.status_code == 200, f"Get accounts failed: {accounts_response.text}"
+    
+    # Step 6: Turn the reply into a list
+    accounts = accounts_response.json()
+    
+    # Make sure list is not empty
+    assert len(accounts) > 0
+    
+    # Step 7: take the first account's ID
+    account_id = accounts[0]["id"]
+    account_customer_id = accounts[0]["customerId"]
+    account_type = accounts[0]["type"]
+    account_balance = accounts[0]["balance"]
+    
+    # Step 8: call your new get_account method
+    account_response = api.get_account(account_id)
+    assert account_response.status_code == 200, f"Get account failed: {account_response.text}"
+    
+    # Step 9: Turn the reply into a dictionary
+    account = account_response.json()
+    
+    assert account["id"] == account_id
+    assert account["customerId"] == account_customer_id
+    assert account["type"] == account_type
+    assert account["balance"] == account_balance
+    assert account["customerId"] == customer_id

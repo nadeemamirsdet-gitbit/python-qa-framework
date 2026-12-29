@@ -45,7 +45,6 @@ class ParaBankAPI:
     def get_accounts(self, customer_id):
         
         # Step 1: build the full address, for example:
-        # http://localhost:3000/parabank/services/bank/customers/12212/accounts
         url = f"{self.base_url}/customers/{customer_id}/accounts"
         
         # Step 2: ask ParaBank (same line as in login)
@@ -53,3 +52,16 @@ class ParaBankAPI:
         
         # Step 3: give the reply back to the test
         return response
+    
+    #Step 5: start the new method
+    def get_account(self, account_id):
+        
+        # Step 6: build the URL
+        url = f"{self.base_url}/accounts/{account_id}"
+        
+        # Step 7: send the request
+        response = requests.get(url, headers=self.headers, timeout=TIMEOUT)
+        
+        #Step 8: return the reply
+        return response
+        
