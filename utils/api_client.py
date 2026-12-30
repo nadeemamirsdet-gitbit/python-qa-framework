@@ -64,4 +64,16 @@ class ParaBankAPI:
         
         #Step 8: return the reply
         return response
+    
+    def deposit(self, account_id, amount):
+             
+        url = f"{self.base_url}/deposit"
         
+        # Step 1: build the query parameters (next line)
+        params = {"accountId": account_id, "amount": amount}
+        
+        # Step 2: send the POST request (next line)
+        response = requests.post(url, params=params, headers=self.headers, timeout=TIMEOUT)
+        
+        # Step 3: return the reply (last line of the method)
+        return response
