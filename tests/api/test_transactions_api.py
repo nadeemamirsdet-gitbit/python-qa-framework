@@ -25,11 +25,12 @@ def test_api_deposit_increases_balance():
     # Turn the JSON reply into a Python dictionary, for example:
     # {"id": 39185, "firstName": "NADEEM", "lastName": "AMIR", ...}
     customer_id = response.json()["id"]
+    print()
     print("Valued customer id is: ", customer_id)
     
     # Get the customer's accounts (the WHOLE reply)
     accounts_response = api.get_accounts(customer_id)
-    print(accounts_response.text) 
+    print("Accounts Details:", accounts_response.text) 
        
     # check the ACCOUNTS reply (not the login reply)
     assert accounts_response.status_code == 200, f"Get accounts failed: {accounts_response.text}"
